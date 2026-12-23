@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العد التنازلي | أحمد سراج الدين بكاري</title>
+  <meta name="description" content="الوقت المتبقي لإتمام أحمد سراج الدين بكاري الخدمة العسكرية بإذن الله في 20 يناير 2027 الساعة 18:00:00 بتوقيت الجزائر." />
+
+  <!-- خط Cairo من Google Fonts مع خطوط نظام احتياطية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. المتغيرات اللونية والسمات (Dark & Light Themes)
+       ===================================================================== */
+    :root {
+      /* الوضع الداكن (الافتراضي): أخضر زمردي داكن + رمادي مزرق + لمسات ذهبية */
+      --bg-base: #07110e;
+      --bg-gradient-1: rgba(16, 102, 74, 0.28);
+      --bg-gradient-2: rgba(15, 36, 48, 0.45);
+      --bg-gradient-3: rgba(212, 175, 55, 0.12);
+
+      --text-primary: #f1f5f3;
+      --text-secondary: #a8b9b2;
+      --text-muted: #768a82;
+
+      --gold: #d8b566;
+      --gold-soft: rgba(216, 181, 102, 0.14);
+      --gold-border: rgba(216, 181, 102, 0.30);
+
+      --card-bg: rgba(14, 30, 26, 0.56);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-highlight: rgba(255, 255, 255, 0.04);
+      --card-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
+
+      --btn-bg: rgba(255, 255, 255, 0.06);
+      --btn-hover: rgba(255, 255, 255, 0.12);
+      --btn-border: rgba(255, 255, 255, 0.12);
+
+      --toast-bg: #122a23;
+      --toast-text: #f1f5f3;
+      --toast-border: rgba(216, 181, 102, 0.4);
+    }
+
+    [data-theme="light"] {
+      /* الوضع الفاتح النظيف والهادئ */
+      --bg-base: #f4f7f5;
+      --bg-gradient-1: rgba(16, 118, 84, 0.11);
+      --bg-gradient-2: rgba(188, 206, 202, 0.42);
+      --bg-gradient-3: rgba(191, 149, 63, 0.10);
+
+      --text-primary: #10241d;
+      --text-secondary: #435c53;
+      --text-muted: #698077;
+
+      --gold: #9e7b2e;
+      --gold-soft: rgba(158, 123, 46, 0.10);
+      --gold-border: rgba(158, 123, 46, 0.28);
+
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(16, 36, 29, 0.08);
+      --card-highlight: rgba(255, 255, 255, 0.9);
+      --card-shadow: 0 18px 36px -18px rgba(16, 36, 29, 0.16);
+
+      --btn-bg: rgba(16, 36, 29, 0.05);
+      --btn-hover: rgba(16, 36, 29, 0.10);
+      --btn-border: rgba(16, 36, 29, 0.12);
+
+      --toast-bg: #10241d;
+      --toast-text: #f4f7f5;
+      --toast-border: rgba(158, 123, 46, 0.4);
+    }
+
+    /* =====================================================================
+       2. إعادة الضبط والإعدادات الأساسية
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* خلفية محيطية هادئة مع حركة بطيئة غير مشتتة */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 10%, var(--bg-gradient-1), transparent 70%),
+        radial-gradient(ellipse 70% 60% at 85% 90%, var(--bg-gradient-2), transparent 70%),
+        radial-gradient(circle at 50% 45%, var(--bg-gradient-3), transparent 65%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 520px;
+      max-height: 520px;
+      top: -12%;
+      right: -8%;
+      background: var(--bg-gradient-1);
+    }
+
+    .orb-2 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 460px;
+      max-height: 460px;
+      bottom: -14%;
+      left: -8%;
+      background: var(--bg-gradient-3);
+      animation-delay: -9s;
+      animation-duration: 26s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-24px, 28px) scale(1.08); }
+    }
+
+    /* طبقة الـ Canvas الخاصة باحتفالية القصاصات */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       3. الشريط العلوي وزر تبديل المظهر
+       ===================================================================== */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 960px;
+      padding: 1.25rem 1.5rem 0.5rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .theme-toggle {
+      appearance: none;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--btn-hover);
+      border-color: var(--gold-border);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active {
+      transform: translateY(0);
+    }
+
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* إظهار الأيقونة المناسبة لكل وضع */
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+
+    /* =====================================================================
+       4. المحتوى الرئيسي
+       ===================================================================== */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 920px;
+      padding: 1.5rem 1.25rem 2.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 1.1rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .headline {
+      font-size: clamp(1.55rem, 4.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--text-primary);
+      max-width: 780px;
+      margin-bottom: 2.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .inshallah {
+      color: var(--gold);
+      font-weight: 800;
+      margin-inline-start: 0.25rem;
+      display: inline-block;
+      text-shadow: 0 2px 14px rgba(216, 181, 102, 0.22);
+    }
+
+    /* شبكة بطاقات المؤقت بترتيب صريح من اليسار لليمين:
+       الأيام (أقصى اليسار) - الساعات - الدقائق - الثواني (أقصى اليمين) */
+    .countdown-grid {
+      width: 100%;
+      direction: ltr;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .time-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.35rem;
+      padding: 1.75rem 0.75rem 1.45rem;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-highlight);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.35s ease;
+    }
+
+    .time-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+      opacity: 0.85;
+    }
+
+    .time-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-border);
+    }
+
+    .time-value {
+      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-primary);
+      /* أرقام ثابتة العرض لمنع اهتزاز البطاقات */
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    /* تأثير نبض ناعم جداً عند تغير الرقم */
+    .time-value.tick {
+      transform: scale(1.045);
+      color: var(--gold);
+    }
+
+    .time-label {
+      margin-top: 0.55rem;
+      font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+      font-weight: 600;
+      color: var(--text-secondary);
+      direction: rtl;
+    }
+
+    /* نبضة لطيفة لبطاقة الثواني مع كل ثانية */
+    .time-card.seconds-pulse {
+      border-color: var(--gold-border);
+      box-shadow: var(--card-shadow), 0 0 22px -6px rgba(216, 181, 102, 0.35), inset 0 1px 0 var(--card-highlight);
+    }
+
+    /* بطاقة التهنئة عند انتهاء العد */
+    .celebration-card {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 1.5rem;
+      padding: 2.5rem 1.75rem;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--card-shadow);
+      animation: fadeInScale 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .celebration-card.active {
+      display: block;
+    }
+
+    .celebration-icon {
+      font-size: 2.6rem;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+    }
+
+    .celebration-title {
+      font-size: clamp(1.35rem, 3.6vw, 2rem);
+      font-weight: 800;
+      line-height: 1.6;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .celebration-sub {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* =====================================================================
+       5. التذييل وزر نسخ الرابط
+       ===================================================================== */
+    .footer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 920px;
+      padding: 1rem 1.5rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .footer-date {
+      font-weight: 500;
+      direction: rtl;
+    }
+
+    .footer-date span {
+      direction: ltr;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .copy-btn {
+      appearance: none;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--btn-hover);
+      color: var(--text-primary);
+      border-color: var(--gold-border);
+    }
+
+    .copy-btn svg {
+      width: 14px;
+      height: 14px;
+      color: var(--gold);
+    }
+
+    /* إشعار لطيف عند نسخ الرابط */
+    .toast {
+      position: fixed;
+      bottom: 1.75rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border: 1px solid var(--toast-border);
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       6. التجاوب مع الشاشات الصغيرة (شبكة 2×2 على الهواتف)
+       ===================================================================== */
+    @media (max-width: 600px) {
+      .top-bar {
+        padding: 1rem 1rem 0.25rem;
+      }
+
+      .main-container {
+        padding: 1rem 1rem 2rem;
+      }
+
+      .badge {
+        font-size: 0.84rem;
+        padding: 0.38rem 0.9rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .headline {
+        margin-bottom: 1.8rem;
+      }
+
+      .countdown-grid {
+        direction: ltr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .time-card {
+        padding: 1.4rem 0.5rem 1.15rem;
+        border-radius: 1.15rem;
+      }
+
+      .footer {
+        padding: 0.75rem 1rem 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .time-value, .celebration-card {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفية محيطية هادئة -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- لوحة احتفالية القصاصات عند انتهاء الوقت -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- الشريط العلوي -->
+  <header class="top-bar">
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تبديل المظهر الداكن والفاتح">
+      <!-- أيقونة الشمس (تظهر في الوضع الداكن للانتقال إلى الفاتح) -->
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <!-- أيقونة الهلال (تظهر في الوضع الفاتح للانتقال إلى الداكن) -->
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span id="theme-label">الوضع الفاتح</span>
+    </button>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-container">
+    <div class="badge">
+      <span class="badge-dot" aria-hidden="true"></span>
+      <span>موعد الانتهاء: 20 يناير 2027 • الساعة 18:00:00 (توقيت الجزائر)</span>
+    </div>
+
+    <h1 class="headline">
+      الوقت المتبقي لإتمام أحمد سراج الدين بكاري الخدمة العسكرية <span class="inshallah">بإذن الله</span>
+    </h1>
+
+    <!-- بطاقات المؤقت التنازلي (الأيام يساراً -> الساعات -> الدقائق -> الثواني يميناً) -->
+    <section id="countdown-grid" class="countdown-grid" aria-live="polite" aria-label="المؤقت التنازلي">
+      <div class="time-card">
+        <span id="days" class="time-value">00</span>
+        <span class="time-label" dir="rtl">الأيام</span>
+      </div>
+      <div class="time-card">
+        <span id="hours" class="time-value">00</span>
+        <span class="time-label" dir="rtl">الساعات</span>
+      </div>
+      <div class="time-card">
+        <span id="minutes" class="time-value">00</span>
+        <span class="time-label" dir="rtl">الدقائق</span>
+      </div>
+      <div class="time-card" id="seconds-card">
+        <span id="seconds" class="time-value">00</span>
+        <span class="time-label" dir="rtl">الثواني</span>
+      </div>
+    </section>
+
+    <!-- رسالة التهنئة عند الوصول إلى الصفر -->
+    <section id="celebration-card" class="celebration-card" aria-live="polite">
+      <span class="celebration-icon" aria-hidden="true">🎉</span>
+      <h2 class="celebration-title">
+        الحمد لله! لقد أتمّ أحمد سراج الدين بكاري الخدمة العسكرية بإذن الله
+      </h2>
+      <p class="celebration-sub">مبارك له ولعائلته الكريمة، ونسأل الله له دوام التوفيق والسداد.</p>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="footer">
+    <p class="footer-date">
+      موعد الإتمام: <span>2027/01/20 — 18:00:00</span>
+    </p>
+    <button type="button" id="copy-btn" class="copy-btn" aria-label="نسخ رابط الصفحة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      <span>نسخ رابط الصفحة</span>
+    </button>
+  </footer>
+
+  <!-- تنبيه لطيف لنسخ الرابط -->
+  <div id="toast" class="toast" role="status" aria-live="polite">تم نسخ الرابط بنجاح</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         1. إعداد الصوت الناعم (مفعّل مباشرة عبر Pure Web Audio API)
+         ------------------------------------------------------------------- */
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        return audioCtx;
+      }
+
+      // إزالة مستمعات التفاعل فور عمل الصوت بنجاح
+      function removeUnlockListeners() {
+        document.removeEventListener("pointerdown", tryStartAudio);
+        document.removeEventListener("touchend", tryStartAudio);
+        document.removeEventListener("click", tryStartAudio);
+        document.removeEventListener("keydown", tryStartAudio);
+      }
+
+      // محاولة تشغيل الصوت مباشرةً عند التحميل أو فك قفله بصمت عند أول تفاعل
+      function tryStartAudio() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        if (ctx.state === "running") {
+          removeUnlockListeners();
+          return;
+        }
+
+        if (ctx.state === "suspended") {
+          ctx.resume().then(function () {
+            if (ctx.state === "running") {
+              removeUnlockListeners();
+            }
+          }).catch(function () {
+            // قد تحجب المتصفحات التشغيل التلقائي حتى يحدث أول تفاعل من المستخدم
+          });
+        }
+      }
+
+      // تسجيل مستمعات هادئة لفك قفل الصوت تلقائياً إن كان المتصفح يقيّد التشغيل التلقائي
+      document.addEventListener("pointerdown", tryStartAudio, { passive: true });
+      document.addEventListener("touchend", tryStartAudio, { passive: true });
+      document.addEventListener("click", tryStartAudio, { passive: true });
+      document.addEventListener("keydown", tryStartAudio, { passive: true });
+
+      // توليد صوت تكة ساعة ميكانيكية ناعمة ودافئة (Tick-Tock)
+      function playSoftTick(secondValue) {
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+
+        try {
+          const now = ctx.currentTime;
+          const isEven = secondValue % 2 === 0;
+
+          // 1) موجة جيبية قصيرة ومخمدة بلطف (نغمة التكة الدافئة)
+          const osc = ctx.createOscillator();
+          const oscGain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(isEven ? 920 : 780, now);
+
+          oscGain.gain.setValueAtTime(0.0001, now);
+          oscGain.gain.linearRampToValueAtTime(0.045, now + 0.002);
+          oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+
+          osc.connect(oscGain);
+          oscGain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.035);
+
+          // 2) نقرة ميكانيكية دقيقة جداً مفلترة لإعطاء إحساس الساعة الحقيقية
+          const noiseDuration = 0.012;
+          const sampleCount = Math.floor(ctx.sampleRate * noiseDuration);
+          const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < sampleCount; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(isEven ? 2400 : 1900, now);
+          filter.Q.setValueAtTime(2.0, now);
+
+          const noiseGain = ctx.createGain();
+          noiseGain.gain.setValueAtTime(0.02, now);
+          noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + noiseDuration);
+
+          noise.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(ctx.destination);
+          noise.start(now);
+          noise.stop(now + noiseDuration);
+        } catch (err) {
+          // تجاهل أي أخطاء صوتية غير متوقعة في المتصفح
+        }
+      }
+
+      // نغمة هادئة متناغمة عند وصول المؤقت إلى الصفر
+      function playCelebrationChord() {
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        try {
+          const now = ctx.currentTime;
+          const freqs = [523.25, 659.25, 783.99, 1046.5];
+          freqs.forEach(function (f, idx) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now + idx * 0.09);
+            g.gain.setValueAtTime(0.0001, now + idx * 0.09);
+            g.gain.linearRampToValueAtTime(0.04, now + idx * 0.09 + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 1.4);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 1.45);
+          });
+        } catch (err) {
+          // تجاهل بصمت
+        }
+      }
+
+      // محاولة التشغيل الفوري بمجرد فتح الصفحة
+      tryStartAudio();
+
+      /* -------------------------------------------------------------------
+         2. إعداد الهدف الزمني الدقيق بتوقيت الجزائر الثابت (UTC+1)
+         ------------------------------------------------------------------- */
+      const TARGET_TIMESTAMP = new Date("2027-01-20T18:00:00+01:00").getTime();
+
+      const elDays = document.getElementById("days");
+      const elHours = document.getElementById("hours");
+      const elMinutes = document.getElementById("minutes");
+      const elSeconds = document.getElementById("seconds");
+      const elSecondsCard = document.getElementById("seconds-card");
+      const elGrid = document.getElementById("countdown-grid");
+      const elCelebration = document.getElementById("celebration-card");
+
+      let lastSecondKey = null;
+      let timerId = null;
+      let celebrationStarted = false;
+
+      // إضافة صفر بادئ للأرقام الأقل من 10
+      function padTwo(num) {
+        return num < 10 ? "0" + num : String(num);
+      }
+
+      // تحديث بطاقة الثواني بنبض لوني وظل ناعم
+      function triggerSecondsPulse() {
+        elSeconds.classList.remove("tick");
+        elSecondsCard.classList.remove("seconds-pulse");
+        void elSeconds.offsetWidth;
+        elSeconds.classList.add("tick");
+        elSecondsCard.classList.add("seconds-pulse");
+        setTimeout(function () {
+          elSeconds.classList.remove("tick");
+          elSecondsCard.classList.remove("seconds-pulse");
+        }, 260);
+      }
+
+      // دالة التحديث الرئيسية معتمدة على Date.now() وتحديث DOM/الصوت فقط عند تغير الثانية
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = TARGET_TIMESTAMP - now;
+
+        if (diff <= 0) {
+          elDays.textContent = "00";
+          elHours.textContent = "00";
+          elMinutes.textContent = "00";
+          elSeconds.textContent = "00";
+
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+
+          elGrid.style.display = "none";
+          elCelebration.classList.add("active");
+
+          if (!celebrationStarted) {
+            celebrationStarted = true;
+            playCelebrationChord();
+            startConfetti();
+          }
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        // منع التحديث أو تكرار الصوت في نفس الثانية (مثلاً عند العودة من تبويب آخر)
+        if (lastSecondKey === totalSeconds) return;
+        const isFirstPaint = lastSecondKey === null;
+        lastSecondKey = totalSeconds;
+
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        elDays.textContent = padTwo(days);
+        elHours.textContent = padTwo(hours);
+        elMinutes.textContent = padTwo(minutes);
+        elSeconds.textContent = padTwo(seconds);
+
+        if (!isFirstPaint) {
+          triggerSecondsPulse();
+          playSoftTick(seconds);
+        }
+      }
+
+      // تشغيل المؤقت فورياً ثم مراقبة تغيّر الثانية بدقة
+      updateCountdown();
+      if (TARGET_TIMESTAMP > Date.now()) {
+        timerId = setInterval(updateCountdown, 200);
+      }
+
+      /* -------------------------------------------------------------------
+         3. التبديل بين الوضع الداكن والفاتح وحفظ الاختيار في localStorage
+         ------------------------------------------------------------------- */
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const htmlEl = document.documentElement;
+      const STORAGE_KEY = "military-countdown-theme";
+
+      function applyTheme(theme) {
+        const validTheme = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", validTheme);
+        themeLabel.textContent = validTheme === "dark" ? "الوضع الفاتح" : "الوضع الداكن";
+        try {
+          localStorage.setItem(STORAGE_KEY, validTheme);
+        } catch (err) {
+          // تجاهل في حال كان التخزين المحلي معطلاً
+        }
+      }
+
+      // استرجاع المظهر المحفوظ أو اعتماد الداكن افتراضياً
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem(STORAGE_KEY) || "dark";
+      } catch (err) {
+        savedTheme = "dark";
+      }
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener("click", function () {
+        const current = htmlEl.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* -------------------------------------------------------------------
+         4. نسخ رابط الصفحة مع إشعار لطيف
+         ------------------------------------------------------------------- */
+      const copyBtn = document.getElementById("copy-btn");
+      const toast = document.getElementById("toast");
+      let toastTimeout = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          showToast("تم نسخ الرابط بنجاح");
+        } catch (err) {
+          showToast("تعذر النسخ التلقائي");
+        }
+        document.body.removeChild(textarea);
+      }
+
+      copyBtn.addEventListener("click", function () {
+        const url = window.location.href;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(
+            function () { showToast("تم نسخ الرابط بنجاح"); },
+            function () { fallbackCopy(url); }
+          );
+        } else {
+          fallbackCopy(url);
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         5. احتفالية قصاصات خفيفة وأنيقة (Confetti) عبر HTML5 Canvas
+         ------------------------------------------------------------------- */
+      function startConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const colors = ["#d8b566", "#f0d794", "#228b68", "#50b892", "#e2ece8"];
+        const particleCount = Math.min(110, Math.floor(width / 10));
+        const particles = [];
+
+        for (let i = 0; i < particleCount; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * -height,
+            w: 6 + Math.random() * 7,
+            h: 4 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speedY: 1.4 + Math.random() * 2.2,
+            speedX: (Math.random() - 0.5) * 1.4,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.08,
+            opacity: 0.75 + Math.random() * 0.25
+          });
+        }
+
+        function handleResize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", handleResize);
+
+        let frames = 0;
+        const maxFrames = 650; // تتلاشى القصاصات بهدوء بعد انتهاء الاحتفالية
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          frames++;
+
+          const fadeFactor = frames > maxFrames - 120
+            ? Math.max(0, (maxFrames - frames) / 120)
+            : 1;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(frames * 0.02 + i) * 0.35;
+            p.angle += p.spin;
+
+            if (p.y > height + 20 && frames < maxFrames - 150) {
+              p.y = -20;
+              p.x = Math.random() * width;
+            }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.globalAlpha = p.opacity * fadeFactor;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+
+          if (frames < maxFrames) {
+            requestAnimationFrame(draw);
+          } else {
+            ctx.clearRect(0, 0, width, height);
+            window.removeEventListener("resize", handleResize);
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+    })();
+  </script>
+</body>
+</html>
